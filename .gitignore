@@ -1,0 +1,13 @@
+.env
+*.db
+*.sqlite
+*.sqlite3
+backups/
+Thumbs.db
+
+node_modules
+dist
+out
+.DS_Store
+.eslintcache
+*.log*
