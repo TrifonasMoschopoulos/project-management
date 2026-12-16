@@ -1,15 +1,15 @@
-import type { CurrentUser, UserRole } from "../../shared/types"
+import type { User, UserRole } from '../../shared/types'
 
-let currentUser: CurrentUser | null = null
+let currentUser: User | null = null
 
-export function getCurrentUser(): CurrentUser | null {
-    return currentUser
+export function getCurrentUser(): User | null {
+  return currentUser
 }
 
 export function setCurrentUser(id: number, username: string, role: UserRole): void {
-    currentUser = { id, username, role }
+  currentUser = { id, username, role }
 }
 
 export function clearCurrentUser(): void {
-    currentUser = null
+  currentUser = null
 }

@@ -1,7 +1,7 @@
-import { DatabaseSync } from "node:sqlite"
+import { DatabaseSync } from 'node:sqlite'
 
 export function createTables(db: DatabaseSync): void {
-    db.exec(`
+  db.exec(`
         CREATE TABLE IF NOT EXISTS users (
             id              INTEGER PRIMARY KEY,
             username        TEXT NOT NULL UNIQUE,
