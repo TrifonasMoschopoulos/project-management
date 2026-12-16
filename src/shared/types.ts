@@ -13,5 +13,10 @@ export interface LoginInput {
     password: string
 }
 
-
+// Current User
+export interface CurrentUser {
+    id: number
+    username: string
+    role: UserRole
+}
 
