@@ -1,8 +1,14 @@
-import { contextBridge } from 'electron'
+import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
+import type { Api } from '../shared/types'
 
 // Custom APIs for renderer
-const api = {}
+const api: Api = {
+  adminExists: () => ipcRenderer.invoke('users:adminExists'),
+  createUser: (user) => ipcRenderer.invoke('users:createUser', user),
+  login: (credentials) => ipcRenderer.invoke('users:login', credentials),
+  logout: () => ipcRenderer.invoke('users:logout')
+}
 
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise
