@@ -1,13 +1,26 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
 import type { Api } from '../shared/types'
+import { unwrapMessage } from './errorHandler'
+
+async function invoke(channel: string, ...args: any[]): Promise<any> {
+  try {
+    return await ipcRenderer.invoke(channel, ...args)
+  } catch (error) {
+    if (error instanceof Error) {
+      const message = unwrapMessage(channel, error.message)
+      throw new Error(message)
+    }
+    throw error
+  }
+}
 
 // Custom APIs for renderer
 const api: Api = {
-  adminExists: () => ipcRenderer.invoke('users:adminExists'),
-  createUser: (user) => ipcRenderer.invoke('users:createUser', user),
-  login: (credentials) => ipcRenderer.invoke('users:login', credentials),
-  logout: () => ipcRenderer.invoke('users:logout')
+  adminExists: () => invoke('users:adminExists'),
+  createUser: (user) => invoke('users:createUser', user),
+  login: (credentials) => invoke('users:login', credentials),
+  logout: () => invoke('users:logout')
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to
