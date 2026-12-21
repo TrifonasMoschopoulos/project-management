@@ -1,4 +1,5 @@
 export type UserRole = 'admin' | 'supervisor'
+export type ProjectStatus = 'active' | 'paused' | 'completed' | 'cancelled'
 
 // Create User
 export interface CreateUserInput {
@@ -20,10 +21,40 @@ export interface User {
   role: UserRole
 }
 
+export interface CreateProjectInput {
+  title: string
+  description: string | null
+}
+
+export interface EditProjectInput {
+  id: number
+  title: string
+  description: string | null
+}
+
+export interface ChangeProjectStatusInput {
+  id: number
+  status: ProjectStatus
+}
+
+export interface Project {
+  id: number
+  title: string
+  description: string | null
+  status: ProjectStatus
+}
+
 // Functions that can be called by renderer (window.api)
 export interface Api {
+  // users
   adminExists: () => Promise<boolean>
   createUser: (user: CreateUserInput) => Promise<User>
   login: (credentials: LoginInput) => Promise<User>
   logout: () => Promise<void>
+
+  // projects
+  createProject: (project: CreateProjectInput) => Promise<Project>
+  editProject: (project: EditProjectInput) => Promise<Project>
+  setStatus: (project: ChangeProjectStatusInput) => Promise<Project>
+  getProjects: () => Promise<Project[]>
 }

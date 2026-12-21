@@ -3,6 +3,7 @@ import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { registerUserHandlers } from './ipc/userHandler'
+import { registerProjectHandlers } from './ipc/projectHandler'
 
 function createWindow(): void {
   // Create the browser window.
@@ -54,6 +55,7 @@ app.whenReady().then(() => {
   ipcMain.on('ping', () => console.log('pong'))
 
   registerUserHandlers()
+  registerProjectHandlers()
   createWindow()
 
   app.on('activate', function () {

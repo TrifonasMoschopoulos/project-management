@@ -17,10 +17,17 @@ async function invoke(channel: string, ...args: any[]): Promise<any> {
 
 // Custom APIs for renderer
 const api: Api = {
+  // user functions
   adminExists: () => invoke('users:adminExists'),
   createUser: (user) => invoke('users:createUser', user),
   login: (credentials) => invoke('users:login', credentials),
-  logout: () => invoke('users:logout')
+  logout: () => invoke('users:logout'),
+
+  // project functions
+  createProject: (project) => invoke('projects:create', project),
+  editProject: (project) => invoke('projects:edit', project),
+  setStatus: (projectStatus) => invoke('projects:setStatus', projectStatus),
+  getProjects: () => invoke('projects:getAll')
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to
