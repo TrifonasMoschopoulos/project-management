@@ -1,6 +1,9 @@
 import { DatabaseSync } from 'node:sqlite'
+import { PROJECT_STATUS_VALUES } from '../../shared/types'
 
 export function createTables(db: DatabaseSync): void {
+  const projectStatusSql = PROJECT_STATUS_VALUES.map((s) => `'${s}'`).join(', ')
+
   db.exec(`
         CREATE TABLE IF NOT EXISTS users (
             id              INTEGER PRIMARY KEY,
@@ -20,7 +23,7 @@ export function createTables(db: DatabaseSync): void {
             id              INTEGER PRIMARY KEY,
             title           TEXT NOT NULL UNIQUE,
             description     TEXT,
-            status          TEXT NOT NULL CHECK (status IN ('active', 'paused', 'completed', 'cancelled'))
+            status          TEXT NOT NULL CHECK (status IN (${projectStatusSql}))
         );
 
     
