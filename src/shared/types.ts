@@ -1,5 +1,8 @@
 export type UserRole = 'admin' | 'supervisor'
 
+export const PROJECT_STATUS_VALUES = ['active', 'paused', 'completed', 'cancelled'] as const
+export type ProjectStatus = (typeof PROJECT_STATUS_VALUES)[number]
+
 // Create User
 export interface CreateUserInput {
   username: string
@@ -20,10 +23,40 @@ export interface User {
   role: UserRole
 }
 
+export interface CreateProjectInput {
+  title: string
+  description: string | null
+}
+
+export interface EditProjectInput {
+  id: number
+  title: string
+  description: string | null
+}
+
+export interface ChangeProjectStatusInput {
+  id: number
+  status: ProjectStatus
+}
+
+export interface Project {
+  id: number
+  title: string
+  description: string | null
+  status: ProjectStatus
+}
+
 // Functions that can be called by renderer (window.api)
 export interface Api {
+  // users
   adminExists: () => Promise<boolean>
   createUser: (user: CreateUserInput) => Promise<User>
   login: (credentials: LoginInput) => Promise<User>
   logout: () => Promise<void>
+
+  // projects
+  createProject: (project: CreateProjectInput) => Promise<Project>
+  editProject: (project: EditProjectInput) => Promise<Project>
+  setStatus: (project: ChangeProjectStatusInput) => Promise<Project>
+  getProjects: () => Promise<Project[]>
 }

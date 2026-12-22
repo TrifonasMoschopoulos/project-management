@@ -1,6 +1,9 @@
 import { DatabaseSync } from 'node:sqlite'
+import { PROJECT_STATUS_VALUES } from '../../shared/types'
 
 export function createTables(db: DatabaseSync): void {
+  const projectStatusSql = PROJECT_STATUS_VALUES.map((s) => `'${s}'`).join(', ')
+
   db.exec(`
         CREATE TABLE IF NOT EXISTS users (
             id              INTEGER PRIMARY KEY,
@@ -15,9 +18,19 @@ export function createTables(db: DatabaseSync): void {
         );
         
         INSERT OR IGNORE INTO metadata (id, last_updated_at) VALUES (1, datetime('now'));
+
+        CREATE TABLE IF NOT EXISTS projects (
+            id              INTEGER PRIMARY KEY,
+            title           TEXT NOT NULL UNIQUE,
+            description     TEXT,
+            status          TEXT NOT NULL CHECK (status IN (${projectStatusSql}))
+        );
+
     
         
         -- TRIGGERS
+
+        -- User triggers
 
         CREATE TRIGGER IF NOT EXISTS users_insert_update_metadata
         AFTER INSERT ON users
@@ -36,5 +49,25 @@ export function createTables(db: DatabaseSync): void {
         BEGIN 
             UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
         END;
+
+        -- Project triggers
+        CREATE TRIGGER IF NOT EXISTS projects_insert_update_metadata
+        AFTER INSERT ON projects
+        BEGIN
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
+
+        CREATE TRIGGER IF NOT EXISTS projects_update_update_metadata
+        AFTER UPDATE ON projects
+        BEGIN 
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
+
+        CREATE TRIGGER IF NOT EXISTS projects_delete_update_metadata
+        AFTER DELETE ON projects
+        BEGIN 
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
+
     `)
 }
