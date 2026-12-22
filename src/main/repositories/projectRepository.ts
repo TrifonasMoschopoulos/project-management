@@ -18,10 +18,10 @@ export function updateProject(project: Project): void {
     .prepare(
       `UPDATE projects 
         SET title = ?, description = ?, status = ?
-        WHERE id = project.id
+        WHERE id = ?
     `
     )
-    .run(project.title, project.description, project.status)
+    .run(project.title, project.description, project.status, project.id)
 
   if (!result.changes) throw new Error('NotFoundError')
 }
