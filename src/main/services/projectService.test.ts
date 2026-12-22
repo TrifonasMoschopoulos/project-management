@@ -73,10 +73,11 @@ describe('createProject', () => {
   })
 
   for (const description of EMPTY_VALUES) {
-    test(`saves description ${JSON.stringify(description)} as null`, () => {
+    test(`saves description ${JSON.stringify(description)} as null at DB and service returns null`, () => {
       const project = createProject({ title: 'Alpha', description })
 
       expect(getProjectById(project.id)?.description).toBeNull()
+      expect(project.description).toBeNull()
     })
   }
 
