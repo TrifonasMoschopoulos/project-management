@@ -94,9 +94,9 @@ describe('createUser', () => {
     await createUser(adminUser)
     clearCurrentUser()
 
-    await expect(createUser(supervisorUser)).rejects.toThrow('NoPermissionError')
+    await expect(createUser(supervisorUser)).rejects.toThrow('NotLoggedInError')
 
-    await expect(createUser(adminUser)).rejects.toThrow('NoPermissionError')
+    await expect(createUser(adminUser)).rejects.toThrow('NotLoggedInError')
   })
 
   test('admin logged in: creates the user and stays logged in', async () => {
@@ -120,15 +120,11 @@ describe('createUser', () => {
   })
 
   test('rejects a blank password', async () => {
-    await expect(createUser({ ...adminUser, password: '  ' })).rejects.toThrow(
-      'EmptyCredentialsError'
-    )
+    await expect(createUser({ ...adminUser, password: '  ' })).rejects.toThrow('EmptyFieldError')
   })
 
   test('rejects a blank username', async () => {
-    await expect(createUser({ ...adminUser, username: ' ' })).rejects.toThrow(
-      'EmptyCredentialsError'
-    )
+    await expect(createUser({ ...adminUser, username: ' ' })).rejects.toThrow('EmptyFieldError')
   })
 
   test('rejects a username that already exists', async () => {
@@ -195,14 +191,14 @@ describe('login', () => {
 
   test('rejects a blank username', async () => {
     await expect(login({ ...getCredentials(adminUser), username: ' ' })).rejects.toThrow(
-      'EmptyCredentialsError'
+      'EmptyFieldError'
     )
     expect(getCurrentUser()).toBeNull()
   })
 
   test('rejects a blank password', async () => {
     await expect(login({ ...getCredentials(adminUser), password: '  ' })).rejects.toThrow(
-      'EmptyCredentialsError'
+      'EmptyFieldError'
     )
     expect(getCurrentUser()).toBeNull()
   })

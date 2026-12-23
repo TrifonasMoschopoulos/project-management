@@ -7,14 +7,14 @@ export async function createUser(user: CreateUserInput): Promise<User> {
   const hasAdmin = adminExistsInDb()
   const currentUser = getCurrentUser()
 
-  // First launch: first user must be admin
-  if (!hasAdmin && user.role !== 'admin') throw new Error('FirstUserMustBeAdminError')
+  if (!hasAdmin) {
+    if (user.role !== 'admin') throw new Error('FirstUserMustBeAdminError')
+  } else {
+    if (currentUser == null) throw new Error('NotLoggedInError')
+    else if (currentUser.role !== 'admin') throw new Error('NoPermissionError')
+  }
 
-  // No permission to create new user
-  if (hasAdmin && (currentUser == null || currentUser.role !== 'admin'))
-    throw new Error('NoPermissionError')
-
-  if (!user.username.trim() || !user.password.trim()) throw new Error('EmptyCredentialsError')
+  if (!user.username.trim() || !user.password.trim()) throw new Error('EmptyFieldError')
 
   const usernameExists = getUser(user.username) != null
   if (usernameExists) throw new Error('AlreadyExistsError')
@@ -32,7 +32,7 @@ export async function createUser(user: CreateUserInput): Promise<User> {
 export async function login(credentials: LoginInput): Promise<User> {
   if (getCurrentUser()) throw new Error('AlreadyLoggedInError')
   if (!credentials.username.trim() || !credentials.password.trim())
-    throw new Error('EmptyCredentialsError')
+    throw new Error('EmptyFieldError')
 
   // Verify credentials
   const userInfo = getUser(credentials.username)
