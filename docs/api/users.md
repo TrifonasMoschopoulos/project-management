@@ -16,12 +16,13 @@
 
 ### Errors
 
-| Error                       | When                                                                                           |
-| --------------------------- | ---------------------------------------------------------------------------------------------- |
-| `FirstUserMustBeAdminError` | There is no admin in the database **and** input role is not admin.                             |
-| `NoPermissionError`         | Admin exists in the database **and** (no user is logged-in or the `currentUser` is not admin). |
-| `EmptyCredentialsError`     | Username or password is empty.                                                                 |
-| `AlreadyExistsError`        | Username already exists.                                                                       |
+| Error                       | When                                                                        |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `FirstUserMustBeAdminError` | There is no admin in the database **and** input role is not admin.          |
+| `NotLoggedInError`          | There is admin in the database but no user (of whatever role) is logged-in. |
+| `NoPermissionError`         | Non-admin user tries to create new user.                                    |
+| `EmptyFieldError`           | Username or password is empty.                                              |
+| `AlreadyExistsError`        | Username already exists.                                                    |
 
 ### Τι άλλο κάνει
 
@@ -44,7 +45,7 @@
 | Error                     | When                                 |
 | ------------------------- | ------------------------------------ |
 | `AlreadyLoggedInError`    | A user is already logged in.         |
-| `EmptyCredentialsError`   | Username or password is empty.       |
+| `EmptyFieldError`         | Username or password is empty.       |
 | `InvalidCredentialsError` | Username or/and password is invalid. |
 
 ### Τι άλλο κάνει
