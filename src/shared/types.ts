@@ -3,6 +3,9 @@ export type UserRole = 'admin' | 'supervisor'
 export const PROJECT_STATUS_VALUES = ['active', 'paused', 'completed', 'cancelled'] as const
 export type ProjectStatus = (typeof PROJECT_STATUS_VALUES)[number]
 
+export const MEMBER_FULL_NAME_MIN_LENGTH = 4
+export const MEMBER_FULL_NAME_MAX_LENGTH = 30
+
 // Create User
 export interface CreateUserInput {
   username: string
@@ -44,6 +47,24 @@ export interface Project {
   title: string
   description: string | null
   status: ProjectStatus
+}
+
+export interface CreateMemberInput {
+  full_name: string
+}
+
+export interface EditMemberInput {
+  id: number
+  full_name: string
+}
+
+export interface DeleteMemberInput {
+  id: number
+}
+
+export interface Member {
+  id: number
+  full_name: string
 }
 
 // Functions that can be called by renderer (window.api)
