@@ -1,8 +1,10 @@
 import { DatabaseSync } from 'node:sqlite'
 import { PROJECT_STATUS_VALUES } from '../../shared/types'
+import { Task_Status_Values } from '../../shared/taskTypes'
 
 export function createTables(db: DatabaseSync): void {
   const projectStatusSql = PROJECT_STATUS_VALUES.map((s) => `'${s}'`).join(', ')
+  const taskStatusSql = Task_Status_Values.map((t) => `'${t}'`).join(', ')
 
   db.exec(`
         CREATE TABLE IF NOT EXISTS users (
@@ -26,7 +28,13 @@ export function createTables(db: DatabaseSync): void {
             status          TEXT NOT NULL CHECK (status IN (${projectStatusSql}))
         );
 
-    
+        CREATE TABLE IF NOT EXISTS tasks(
+            id              INTEGER PRIMARY KEY,
+            projectId       INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+            title           TEXT NOT NULL UNIQUE,
+            description     TEXT,
+            status          TEXT NOT NULL CHECK(status IN (${taskStatusSql})) 
+        );
         
         -- TRIGGERS
 
@@ -69,5 +77,25 @@ export function createTables(db: DatabaseSync): void {
             UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
         END;
 
+
+        -- Task triggers
+
+        CREATE TRIGGER IF NOT EXISTS tasks_insert_update_metadata
+        AFTER INSERT ON tasks
+        BEGIN
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
+
+        CREATE TRIGGER IF NOT EXISTS tasks_update_update_metadata
+        AFTER UPDATE ON tasks
+        BEGIN
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
+
+        CREATE TRIGGER IF NOT EXISTS tasks_delete_update_metadata
+        AFTER DELETE ON tasks
+        BEGIN
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
     `)
 }
