@@ -1,9 +1,10 @@
+import type { CreateMemberInput, EditMemberInput, DeleteMemberInput, Member } from './memberTypes'
+
 export type UserRole = 'admin' | 'supervisor'
 
 export const PROJECT_STATUS_VALUES = ['active', 'paused', 'completed', 'cancelled'] as const
 export type ProjectStatus = (typeof PROJECT_STATUS_VALUES)[number]
 
-import type { CreateMemberInput, EditMemberInput, DeleteMemberInput, Member } from './memberTypes'
 
 // Create User
 export interface CreateUserInput {
