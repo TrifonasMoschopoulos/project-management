@@ -32,7 +32,7 @@ const api: Api = {
   // member functions
   createMember: (member) => invoke('members:create', member),
   editMember: (member) => invoke('members:edit', member),
-  deleteMember: (member) => invoke('members:delete'),
+  deleteMember: (member) => invoke('members:delete', member),
   getMembers: () => invoke('projects:getAll')
 }
 
