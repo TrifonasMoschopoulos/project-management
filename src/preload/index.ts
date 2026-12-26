@@ -27,7 +27,13 @@ const api: Api = {
   createProject: (project) => invoke('projects:create', project),
   editProject: (project) => invoke('projects:edit', project),
   setStatus: (projectStatus) => invoke('projects:setStatus', projectStatus),
-  getProjects: () => invoke('projects:getAll')
+  getProjects: () => invoke('projects:getAll'),
+
+  // member functions
+  createMember: (member) => invoke('members:create', member),
+  editMember: (member) => invoke('members:edit', member),
+  deleteMember: (member) => invoke('members:delete'),
+  getMembers: () => invoke('projects:getAll')
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to
