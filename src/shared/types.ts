@@ -80,4 +80,10 @@ export interface Api {
   editProject: (project: EditProjectInput) => Promise<Project>
   setStatus: (project: ChangeProjectStatusInput) => Promise<Project>
   getProjects: () => Promise<Project[]>
+
+  // members
+  createMember: (member: CreateMemberInput) => Promise<Member>
+  editMember: (member: EditMemberInput) => Promise<Member>
+  deleteMember: (member: DeleteMemberInput) => Promise<void>
+  getMembers: () => Promise<Member[]>
 }
