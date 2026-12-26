@@ -1,9 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
-import {
-  MEMBER_FULL_NAME_MAX_LENGTH,
-  MEMBER_FULL_NAME_MIN_LENGTH,
-  PROJECT_STATUS_VALUES
-} from '../../shared/types'
+import { PROJECT_STATUS_VALUES } from '../../shared/types'
+import { MEMBER_FULL_NAME_MAX_LENGTH, MEMBER_FULL_NAME_MIN_LENGTH } from '../../shared/memberTypes'
 
 export function createTables(db: DatabaseSync): void {
   const projectStatusSql = PROJECT_STATUS_VALUES.map((s) => `'${s}'`).join(', ')

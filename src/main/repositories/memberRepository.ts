@@ -1,5 +1,5 @@
 import { getDb } from '../db/database'
-import { Member } from '../../shared/types'
+import { Member } from '../../shared/memberTypes'
 
 export function insertMember(full_name: string): number {
   const result = getDb().prepare('INSERT INTO members(full_name) VALUES (?)').run(full_name)

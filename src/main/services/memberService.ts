@@ -5,7 +5,7 @@ import {
   DeleteMemberInput,
   MEMBER_FULL_NAME_MIN_LENGTH,
   MEMBER_FULL_NAME_MAX_LENGTH
-} from '../../shared/types'
+} from '../../shared/memberTypes'
 
 import {
   getMembers as getMembersFromRepository,

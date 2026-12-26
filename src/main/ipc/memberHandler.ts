@@ -1,5 +1,9 @@
 import { ipcMain } from 'electron'
-import type { CreateMemberInput, EditMemberInput, DeleteMemberInput } from '../../shared/types'
+import type {
+  CreateMemberInput,
+  EditMemberInput,
+  DeleteMemberInput
+} from '../../shared/memberTypes'
 import { createMember, editMember, deleteMember, getMembers } from '../services/memberService'
 
 export function registerMemberHandlers(): void {
