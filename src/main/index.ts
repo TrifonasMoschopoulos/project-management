@@ -4,6 +4,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { registerUserHandlers } from './ipc/userHandler'
 import { registerProjectHandlers } from './ipc/projectHandler'
+import { registerMemberHandlers } from './ipc/memberHandler'
 
 function createWindow(): void {
   // Create the browser window.
@@ -56,6 +57,7 @@ app.whenReady().then(() => {
 
   registerUserHandlers()
   registerProjectHandlers()
+  registerMemberHandlers()
   createWindow()
 
   app.on('activate', function () {

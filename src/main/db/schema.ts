@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { PROJECT_STATUS_VALUES } from '../../shared/types'
+import { MEMBER_FULL_NAME_MAX_LENGTH, MEMBER_FULL_NAME_MIN_LENGTH } from '../../shared/memberTypes'
 
 export function createTables(db: DatabaseSync): void {
   const projectStatusSql = PROJECT_STATUS_VALUES.map((s) => `'${s}'`).join(', ')
@@ -24,6 +25,13 @@ export function createTables(db: DatabaseSync): void {
             title           TEXT NOT NULL UNIQUE,
             description     TEXT,
             status          TEXT NOT NULL CHECK (status IN (${projectStatusSql}))
+        );
+
+        CREATE TABLE IF NOT EXISTS members (
+            id              INTEGER PRIMARY KEY,
+            full_name       TEXT NOT NULL UNIQUE CHECK (
+                length(full_name) BETWEEN ${MEMBER_FULL_NAME_MIN_LENGTH} AND ${MEMBER_FULL_NAME_MAX_LENGTH}
+            )
         );
 
     
@@ -66,6 +74,25 @@ export function createTables(db: DatabaseSync): void {
         CREATE TRIGGER IF NOT EXISTS projects_delete_update_metadata
         AFTER DELETE ON projects
         BEGIN 
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
+
+        -- Member triggers
+        CREATE TRIGGER IF NOT EXISTS members_insert_update_metadata
+        AFTER INSERT ON members
+        BEGIN
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
+
+        CREATE TRIGGER IF NOT EXISTS members_update_update_metadata
+        AFTER UPDATE ON members
+        BEGIN
+            UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
+        END;
+
+        CREATE TRIGGER IF NOT EXISTS members_delete_update_metadata
+        AFTER DELETE ON members
+        BEGIN
             UPDATE metadata SET last_updated_at = datetime('now') WHERE id=1;
         END;
 
